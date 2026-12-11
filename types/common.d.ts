@@ -82,16 +82,15 @@ export declare class BaseHttpCommunication {
    * Builds the context object from an express request (trace id, user id, ab route,
    * debug, request context token, start time, route path) plus any custom values.
    */
+  // The declared shape is the one v0.0.15 declared (debug and requestContextToken are
+  // returned too but not declared, so stores typed with their own `debug` still compile).
   static getRequestContext(req: RequestContextSource | any, customContextValue?: Record<string, unknown>): {
     traceId: string;
     spanId: string;
     userId: string;
     ab: string;
-    debug?: string;
-    requestContextToken?: string;
     reqStartTime: number;
     path: string;
-    [key: string]: any;
   };
 
   static generateHexString(size: number): string;

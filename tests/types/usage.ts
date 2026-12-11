@@ -80,3 +80,8 @@ type ForeignAxiosConfig = { timeout?: number; adapter?: (config: { foreign: true
 const foreign: ForeignAxiosConfig = { timeout: 1 };
 new HttpCommunicationV2({ name: 'svc', axiosConfig: foreign });
 new HttpCommunication({ name: 'svc', axiosConfig: foreign });
+
+// classes-service spreads the context into a store whose debug is a boolean
+type AsyncStore = { traceId?: string; debug?: boolean; action?: string };
+const store: AsyncStore = { ...HttpCommunicationV2.getRequestContext({ get: () => undefined }), action: 'x' };
+void store;
