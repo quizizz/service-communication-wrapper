@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "skipLibCheck": false,
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@quizizz/service-communication": ["../../types/index.d.ts"],
+      "@quizizz/service-communication-v2": ["../../types/keepalive.d.ts"]
+    }
+  },
+  "files": ["usage.ts"]
+}
