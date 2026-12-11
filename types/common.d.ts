@@ -28,9 +28,15 @@ export interface CircuitBreakerConfig {
   fallbackFunction?: CircuitBreakerFallbackMethod;
 }
 
+/**
+ * axios request config. Plain objects are accepted too, so that services whose
+ * own axios version differs (e.g. a root axios 0.27 AxiosRequestConfig) still compile.
+ */
+export type HTTPCommunicationAxiosConfig = AxiosRequestConfig | Record<string, any>;
+
 export interface HTTPCommunicationConfig {
   name: string;
-  axiosConfig?: AxiosRequestConfig;
+  axiosConfig?: HTTPCommunicationAxiosConfig;
   /** an AsyncLocalStorage (or anything with getStore()) holding the request context */
   contextStorage?: any;
   errorHandler?: RequestErrorHandler;

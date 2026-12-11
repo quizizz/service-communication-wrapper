@@ -74,3 +74,9 @@ async function v2Calls(): Promise<void> {
 }
 
 void plainCalls; void middleware; void v2Calls;
+
+// a config typed with another axios version (structurally different AxiosRequestConfig)
+type ForeignAxiosConfig = { timeout?: number; adapter?: (config: { foreign: true }) => Promise<unknown> };
+const foreign: ForeignAxiosConfig = { timeout: 1 };
+new HttpCommunicationV2({ name: 'svc', axiosConfig: foreign });
+new HttpCommunication({ name: 'svc', axiosConfig: foreign });
