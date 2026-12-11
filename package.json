@@ -2,8 +2,8 @@
   "name": "@quizizz/service-communication",
   "version": "0.1.0",
   "description": "A communication wrapper to support any interservice communication",
-  "main": "index.js",
-  "types": "types/index.d.ts",
+  "main": "keepalive.js",
+  "types": "types/keepalive.d.ts",
   "files": [
     "index.js",
     "keepalive.js",
