@@ -51,6 +51,10 @@ v0.0.23 turned the breaker on by default. To keep it, pass `circuitBreakerConfig
 (or your options) where you construct the client. Clients that passed
 `circuitBreakerConfig: { disable: true }` need no change.
 
+v0.0.23 also handled JSON when no `axiosConfig` was given. The keepalive tag follows
+the keepalive branches there: without `axiosConfig` bodies are neither serialised nor
+parsed. Pass `axiosConfig` (`{}` is enough) to keep JSON handling.
+
 ## Usage
 
 ```js
