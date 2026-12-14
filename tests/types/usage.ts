@@ -3,7 +3,7 @@ import http from 'http';
 import https from 'https';
 import { AsyncLocalStorage } from 'async_hooks';
 import { HttpCommunication } from '@quizizz/service-communication';
-import { HttpCommunication as HttpCommunicationV2, HTTPCommunication, CircuitOpenError } from '@quizizz/service-communication-v2';
+import { HttpCommunication as HttpCommunicationV2, KeepAliveHttpCommunication, CircuitOpenError } from '@quizizz/service-communication-v2';
 
 const als = new AsyncLocalStorage<Record<string, unknown>>();
 
@@ -47,7 +47,7 @@ const v2 = new HttpCommunicationV2({
     metricsRegistry: {},
   },
 });
-const v3: HTTPCommunication = v2;
+const v3: KeepAliveHttpCommunication = v2;
 
 // quiz-service http-retry.ts derives types from axiosClient
 type AxiosClient = HttpCommunicationV2['axiosClient'];

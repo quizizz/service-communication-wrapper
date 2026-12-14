@@ -58,15 +58,13 @@ export declare class CircuitOpenError extends Error {
   constructor(args: CircuitBreakerRequest);
 }
 
-export declare const CircuitBreakerDefaultFallbackFunction: CircuitBreakerFallbackMethod;
-
 export declare class QError extends Error {
   type: string;
   cause: any;
   constructor(message: string, type?: string, cause?: any);
 }
 
-export declare class BaseHttpCommunication {
+declare class BaseHttpCommunication {
   name: string;
   axiosConfig: AxiosRequestConfig;
   contextStorage?: any;
