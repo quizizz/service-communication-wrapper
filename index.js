@@ -2,8 +2,9 @@ const LegacyHttpCommunication = require('./src/http');
 const { HttpCommunication: KeepAliveHttpCommunication, CircuitOpenError } = require('./src/http/base');
 const QError = require('./src/helpers/error');
 
-// Entry point of the plain tags (v0.1.x): `HttpCommunication` keeps the
-// v0.0.11 - v0.0.15 behaviour. The keepalive tags point "main" at keepalive.js.
+// `HttpCommunication` is the plain class (v0.0.11 - v0.0.15 behaviour).
+// Keepalive users (feat/keepalive-experimental-1.x / v0.0.23) import
+// `KeepAliveHttpCommunication`.
 module.exports = {
   HttpCommunication: LegacyHttpCommunication,
   LegacyHttpCommunication,

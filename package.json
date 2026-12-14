@@ -6,7 +6,6 @@
   "types": "types/index.d.ts",
   "files": [
     "index.js",
-    "keepalive.js",
     "src",
     "types"
   ],

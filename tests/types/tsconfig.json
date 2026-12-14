@@ -10,7 +10,7 @@
     "baseUrl": ".",
     "paths": {
       "@quizizz/service-communication": ["../../types/index.d.ts"],
-      "@quizizz/service-communication-v2": ["../../types/keepalive.d.ts"]
+      "@quizizz/service-communication-v2": ["../../types/index.d.ts"]
     }
   },
   "files": ["usage.ts"]

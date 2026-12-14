@@ -39,7 +39,7 @@ const base = {
 const TARGETS = {
   // this checkout
   'plain': { ...base, entry: path.join(ROOT, 'index.js') },
-  'keepalive': { ...base, mode: 'keepalive', axiosClient: true, entry: path.join(ROOT, 'keepalive.js') },
+  'keepalive': { ...base, mode: 'keepalive', axiosClient: true, entry: path.join(ROOT, 'index.js'), className: 'KeepAliveHttpCommunication' },
 
   // old releases
   'v0.0.11': { ...base, requestContextToken: false, routePath: false, errorHandler: false, statusInCause: false, breaker: 'none', requestRequired: true, traceFallbackThrows: true },
@@ -61,7 +61,8 @@ const entry = process.env.SCW_ENTRY || target.entry;
 
 // eslint-disable-next-line import/no-dynamic-require
 const mod = require(entry);
-const HttpCommunication = mod.HttpCommunication || mod.HTTPCommunication;
+const HttpCommunication = (target.className && !process.env.SCW_ENTRY && mod[target.className])
+  || mod.HttpCommunication || mod.HTTPCommunication;
 
 /**
  * Builds a client. For the release where the breaker is on by default

@@ -1,18 +1,12 @@
-// Checks the public surface of both entry points in this checkout (not SCW_TARGET).
-const plain = require('../index');
-const keepalive = require('../keepalive');
+// Checks the public surface of the entry point in this checkout (not SCW_TARGET).
+const entry = require('../index');
 
 const NAMES = ['CircuitOpenError', 'HttpCommunication', 'KeepAliveHttpCommunication', 'LegacyHttpCommunication', 'QError'];
 
-describe('entry points', () => {
-  it('index.js maps HttpCommunication to the plain class', () => {
-    expect(Object.keys(plain).sort()).toEqual(NAMES);
-    expect(plain.HttpCommunication).toBe(plain.LegacyHttpCommunication);
-  });
-
-  it('keepalive.js maps HttpCommunication to the keepalive class', () => {
-    expect(Object.keys(keepalive).sort()).toEqual(NAMES);
-    expect(keepalive.HttpCommunication).toBe(keepalive.KeepAliveHttpCommunication);
-    expect(keepalive.LegacyHttpCommunication).toBe(plain.LegacyHttpCommunication);
+describe('entry point', () => {
+  it('exports both classes; HttpCommunication is the plain one', () => {
+    expect(Object.keys(entry).sort()).toEqual(NAMES);
+    expect(entry.HttpCommunication).toBe(entry.LegacyHttpCommunication);
+    expect(entry.KeepAliveHttpCommunication).not.toBe(entry.LegacyHttpCommunication);
   });
 });

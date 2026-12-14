@@ -3,7 +3,7 @@ import http from 'http';
 import https from 'https';
 import { AsyncLocalStorage } from 'async_hooks';
 import { HttpCommunication } from '@quizizz/service-communication';
-import { HttpCommunication as HttpCommunicationV2, KeepAliveHttpCommunication, CircuitOpenError } from '@quizizz/service-communication-v2';
+import { KeepAliveHttpCommunication as HttpCommunicationV2, KeepAliveHttpCommunication, CircuitOpenError } from '@quizizz/service-communication-v2';
 
 const als = new AsyncLocalStorage<Record<string, unknown>>();
 
